@@ -1,0 +1,47 @@
+title: Web app
+
+envs:
+  Preview:    {host: "*.vercel.app", cf: null, branch: pull request, db: preview branch}
+  Production: {host: www.example.com, cf: www.example.com, branch: push to main, db: main branch}
+  Preview_Production: {merge: [Preview, Production]}
+
+views:
+  "webapp_{env}": {cicd: false}
+  "webapp_cicd_{env}": {cicd: true}
+
+kinds:
+  request: {color: blue, label: Request}
+  tbc:     {color: yellow, dash: true, label: To be confirmed}
+  deploy:  {color: orange, label: Build and deploy}
+
+nodes:
+  user:       {icon: onprem/client/user, title: User, text: "https://${host}"}
+  cloudflare: {icon: saas/cdn/cloudflare, title: Cloudflare, text: ["DNS, CDN, WAF", "${cf}"], port: HTTPS 443, when: cf}
+  web:        {icon: programming/framework/nextjs, title: Next.js, text: pages, port: HTTPS 443}
+  api:        {icon: programming/framework/vercel, title: Vercel Functions, text: /api}
+  db:         {icon: onprem/database/postgresql, title: PostgreSQL, text: "${db}", port: TCP 5432}
+  mail:       {icon: onprem/client/client, title: Email service, text: provider not chosen, style: warn}
+  dev:        {icon: onprem/client/user, title: Developer}
+  github:     {icon: onprem/vcs/github, title: GitHub, text: "${branch}"}
+  actions:    {icon: onprem/ci/github-actions, title: GitHub Actions, text: "lint, test"}
+  deploy:     {icon: programming/framework/vercel, title: Vercel Build, text: build and deploy}
+
+layout:
+  col:
+    - row:
+        - user
+        - cloudflare
+        - {zone: Vercel, id: vercel, color: blue, row: [web, api]}
+        - {zone: Services, id: services, color: gray, col: [db, mail]}
+    - {zone: CI/CD, id: cicd, color: orange, when: cicd, row: [dev, github, actions, deploy]}
+
+align:
+  - [user, cloudflare, web, api]
+
+edges:
+  - user -> cloudflare -> web
+  - user -> web: {when: "!cf"}
+  - web -> api -> db
+  - api -> mail: tbc
+  - dev -> github -> actions -> deploy: deploy
+  - deploy -> vercel: {kind: deploy, label: deploy}

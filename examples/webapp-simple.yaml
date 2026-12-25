@@ -1,0 +1,16 @@
+title: Web app
+nodes:
+  user:       {icon: onprem/client/user, title: User}
+  cloudflare: {icon: saas/cdn/cloudflare, title: Cloudflare, text: "DNS, CDN, WAF"}
+  vercel:     {icon: programming/framework/vercel, title: Vercel, text: Next.js app}
+  github:     {icon: onprem/vcs/github, title: GitHub, text: push to main}
+layout:
+  row:
+    - user
+    - cloudflare
+    - col: [vercel, github]
+align:
+  - [user, cloudflare, vercel]
+edges:
+  - user -> cloudflare -> vercel
+  - github -> vercel
