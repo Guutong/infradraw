@@ -132,6 +132,12 @@ The complete file is [`examples/webapp.yaml`](examples/webapp.yaml).
 
 Bug reports, ideas and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). For security problems, see [SECURITY.md](SECURITY.md).
 
+## Acknowledgements
+
+Thanks to [diagrams](https://github.com/mingrammer/diagrams) by mingrammer and its contributors. infradraw uses the icon set that ships with that package.
+
+infradraw is an independent project. It is not affiliated with or endorsed by diagrams, or by the companies whose logos appear in the icons.
+
 ## License
 
 [MIT](LICENSE). Icons come from the diagrams package and are not part of this repository. Product names and logos belong to their owners.
