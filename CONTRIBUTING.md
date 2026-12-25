@@ -22,6 +22,7 @@ uv run infradraw examples/webapp.yaml -o out
 | `infradraw/page.css` | The look |
 | `infradraw/route.js` | Aligns boxes, routes lines and checks the result |
 | `infradraw/cli.py` | The command, and the calls to the browser |
+| `site/` | The documentation site; build it with `uv run site/build.py` |
 | `SKILL.md` | What Claude Code reads |
 
 ## Pull requests

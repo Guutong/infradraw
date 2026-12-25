@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>infradraw: architecture diagrams from one YAML file</title>
+<meta name="description" content="Draw architecture diagrams from one YAML file, one picture per environment. Open source, for Claude Code and the command line.">
+<meta property="og:title" content="infradraw">
+<meta property="og:description" content="Architecture diagrams from one YAML file, one picture per environment.">
+<meta property="og:image" content="https://guutong.github.io/infradraw/img/webapp_cicd_Production.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M8 9H24V23' fill='none' stroke='%231a73e8' stroke-width='4'/><rect x='2' y='3' width='12' height='12' rx='3' fill='%231a73e8'/><rect x='18' y='18' width='12' height='12' rx='3' fill='%23fa7b17'/></svg>">
+<style>
+:root{--ink:#202124;--soft:#5f6368;--line:#dadce0;--bg:#fff;--panel:#f6f8fc;--blue:#1a73e8;--link:#1558b0;--code:#f1f3f4;--on:#e8f0fe}
+@media(prefers-color-scheme:dark){:root{--ink:#e8eaed;--soft:#a5abb3;--line:#3c4043;--bg:#17181b;--panel:#1f2125;--blue:#4c8df6;--link:#8ab4f8;--code:#26282d;--on:#25344d;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+.top{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.top div{max-width:1240px;margin:auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:24px}
+.top a{color:var(--ink);text-decoration:none;font-size:15px}.top a:hover{color:var(--link)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px!important;margin-right:auto}
+.brand svg{width:26px;height:26px}
+.hero{max-width:1240px;margin:auto;padding:64px 24px 24px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.1;letter-spacing:-.02em;margin:0 0 18px;max-width:24ch;text-wrap:balance}
+.lead{font-size:19px;color:var(--soft);max-width:60ch;margin:0 0 28px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:44px}
+.btn{display:inline-block;padding:10px 20px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-weight:700;color:var(--ink)}
+.btn.main{background:#1a73e8;border-color:#1a73e8;color:#fff}
+.demo{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:12px 18px;background:var(--panel);border-bottom:1px solid var(--line);font-size:14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.seg label{cursor:pointer;position:relative}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:block;padding:6px 14px}.seg input:checked+span{background:var(--on);color:var(--link);font-weight:700}
+.seg label:focus-within span{box-shadow:inset 0 0 0 2px var(--blue)}
+.bar .note{color:var(--soft);margin-left:auto}
+.shot{background:#fff;height:min(46vw,560px);display:flex;align-items:center;justify-content:center;padding:12px}
+.shot img{max-width:100%;max-height:100%}
+.docs{max-width:1240px;margin:56px auto 0;padding:0 24px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:56px}
+nav.side{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;font-size:15px}
+nav.side a{display:block;padding:5px 0;color:var(--ink);text-decoration:none;font-weight:700}
+nav.side a.sub{font-weight:400;color:var(--soft);padding-left:14px;border-left:2px solid var(--line)}
+nav.side a:hover{color:var(--link)}
+main{max-width:800px;padding-bottom:72px}
+h2{font-size:30px;line-height:1.25;letter-spacing:-.01em;margin:0 0 14px;padding-top:44px}
+section:first-child h2{padding-top:0}
+h3{font-size:20px;margin:34px 0 8px}
+p,ul,ol{margin:0 0 16px}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:2px 5px;border-radius:5px}
+.pre{position:relative;margin:0 0 18px}
+pre{margin:0 0 18px;background:var(--code);border-radius:12px;padding:16px 18px;overflow:auto;line-height:1.55}
+.pre pre{margin:0}pre code{background:none;padding:0;font-size:13.5px}
+.copy{position:absolute;top:8px;right:8px;font:600 12px/1 inherit;font-family:inherit;padding:7px 10px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.scroll{overflow:auto;margin:0 0 20px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
+blockquote{margin:0 0 18px;padding:12px 18px;background:var(--on);border-radius:12px}
+figure{margin:0 0 20px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;text-align:center}figure img{max-width:100%;display:block;margin:auto}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer div{max-width:1240px;margin:auto;padding:26px 24px;display:flex;flex-wrap:wrap;gap:8px 24px}
+@media(max-width:860px){.docs{grid-template-columns:minmax(0,1fr);gap:28px}nav.side{position:static;max-height:none;border-bottom:1px solid var(--line);padding-bottom:18px}nav.side a.sub{display:none}
+.hero{padding-top:40px}.top .opt{display:none}.bar .note{margin-left:0}.shot{height:auto;min-height:150px}.pre pre{padding-top:46px}}
+</style>
+</head>
+<body>
+<header class="top"><div>
+<a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 9H24V23" fill="none" stroke="#1a73e8" stroke-width="4"/><rect x="2" y="3" width="12" height="12" rx="3" fill="#1a73e8"/><rect x="18" y="18" width="12" height="12" rx="3" fill="#fa7b17"/></svg>infradraw</a>
+<a class="opt" href="#install">Install</a><a class="opt" href="#reference">Reference</a><a href="https://github.com/Guutong/infradraw">GitHub</a>
+</div></header>
+
+<div class="hero" id="top">
+<h1>Architecture diagrams from one YAML file</h1>
+<p class="lead">Describe what exists and what sits next to what. infradraw places the boxes, routes the lines and draws one picture for each environment.</p>
+<div class="acts"><a class="btn main" href="#install">Install</a><a class="btn" href="https://github.com/Guutong/infradraw/blob/main/examples/webapp.yaml">See the YAML</a></div>
+<div class="demo">
+<form class="bar" id="demo">
+<div class="seg" role="radiogroup" aria-label="Environment">
+<label><input type="radio" name="env" value="Preview"><span>Preview</span></label>
+<label><input type="radio" name="env" value="Production" checked><span>Production</span></label>
+<label><input type="radio" name="env" value="Preview_Production"><span>Both</span></label></div>
+<label><input type="checkbox" name="cicd" checked> Show CI/CD</label>
+<span class="note">Six pictures, one file</span>
+</form>
+<div class="shot"><img id="shot" src="img/webapp_cicd_Production.png" alt="Web app diagram: user, Cloudflare, Vercel, database, and deployment from GitHub"></div>
+</div>
+</div>
+
+<div class="docs">
+<nav class="side" aria-label="Contents">
+<a href="#install">Install</a><a href="#first">Your first diagram</a><a href="#environments">Several environments</a><a href="#readable">Easy-to-read diagrams</a><a href="#commands">Commands</a><a href="#trouble">Troubleshooting</a><a href="#reference">YAML reference</a>{{REFNAV}}<a href="#project">The project</a>
+</nav>
+<main>
+<section id="install"><h2>Install</h2>
+<p>You need <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> and Google Chrome, Chromium or Microsoft Edge, on macOS or Linux. Windows is not tested yet.</p>
+<h3>With Claude Code</h3>
+<pre><code>git clone https://github.com/Guutong/infradraw ~/.claude/skills/infradraw</code></pre>
+<p>Start Claude Code and ask in your own words:</p>
+<blockquote>Draw the architecture of this app, for staging and production.</blockquote>
+<p>Claude writes the YAML, draws it and checks the picture.</p>
+<h3>On the command line</h3>
+<pre><code>uv tool install git+https://github.com/Guutong/infradraw</code></pre>
+</section>
+
+<section id="first"><h2>Your first diagram</h2>
+<p>Save this as <code>app.yaml</code>. There are no coordinates in it: <code>layout</code> says who sits next to whom, and <code>edges</code> says who calls whom.</p>
+<pre><code>{{SIMPLE}}</code></pre>
+<pre><code>infradraw app.yaml -o out</code></pre>
+<figure><img src="img/webapp-simple.png" width="560" alt="User to Cloudflare to Vercel, with GitHub below Vercel"></figure>
+<p>The folder <code>out</code> now has a PNG and a single-file HTML page.</p>
+</section>
+
+<section id="environments"><h2>Several environments</h2>
+<p>Put the values that differ under <code>envs</code> and use them with <code>${name}</code>. You get one picture per environment, and <code>merge</code> puts two of them in one picture.</p>
+<pre><code>envs:
+  Preview:    {host: "*.vercel.app", db: preview branch}
+  Production: {host: www.example.com, db: main branch}
+  Preview_Production: {merge: [Preview, Production]}
+
+nodes:
+  user: {icon: onprem/client/user, title: User, text: "https://${host}"}</code></pre>
+<p>When an address changes, change it once and draw again.</p>
+</section>
+
+<section id="readable"><h2>Easy-to-read diagrams</h2>
+<ul>
+<li>Put the main request path in one <code>row</code>, left to right, and list it in <code>align</code>.</li>
+<li>Draw one line to a zone, not one to every box in it.</li>
+<li>Put a box next to the one that calls it.</li>
+<li>Mark what is not ready with <code>style: warn</code>, and what is blocked with <code>style: bad</code>.</li>
+<li>Above about 35 boxes, split the picture with <code>views</code>.</li>
+</ul></section>
+
+<section id="commands"><h2>Commands</h2>
+<div class="scroll"><table><thead><tr><th>Command</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>infradraw app.yaml</code></td><td>Draw every picture into <code>out/</code></td></tr>
+<tr><td><code>infradraw app.yaml -o docs</code></td><td>Choose the folder</td></tr>
+<tr><td><code>infradraw app.yaml -e Production</code></td><td>One environment only</td></tr>
+<tr><td><code>infradraw icons postgres</code></td><td>Search icon names</td></tr></tbody></table></div>
+<p>The exit code is 0 for a clean drawing, 1 for a drawing with warnings, and 2 when nothing was drawn.</p></section>
+
+<section id="trouble"><h2>Troubleshooting</h2>
+<div class="scroll"><table><thead><tr><th>Message</th><th>What to do</th></tr></thead><tbody>
+<tr><td><code>Chrome not found</code></td><td>Set <code>INFRADRAW_CHROME</code> to the path of the browser.</td></tr>
+<tr><td><code>no free path</code></td><td>The boxes are too close together. Remove a small <code>gap</code>, or move one of the boxes.</td></tr>
+<tr><td><code>no icon</code></td><td>Use one of the suggested names, or search with <code>infradraw icons</code>.</td></tr></tbody></table></div></section>
+
+<section id="reference"><h2>YAML reference</h2>{{REFERENCE}}</section>
+
+<section id="project"><h2>The project</h2>
+<p>infradraw is open source under the MIT license. Bug reports, ideas and pull requests are welcome on <a href="https://github.com/Guutong/infradraw/issues">GitHub</a>. Start with the <a href="https://github.com/Guutong/infradraw/blob/main/CONTRIBUTING.md">contribution guide</a>.</p>
+<p>Diagrams often contain internal addresses. Check your files before you share them.</p></section>
+</main>
+</div>
+<footer><div><span>MIT License</span><span>Icons come from the <a href="https://github.com/mingrammer/diagrams">diagrams</a> package. Names and logos belong to their owners.</span></div></footer>
+<script>
+const form = document.getElementById('demo'), shot = document.getElementById('shot');
+const src = () => 'img/webapp_' + (form.cicd.checked ? 'cicd_' : '') + form.env.value + '.png';
+const show = () => { shot.src = src(); shot.alt = 'Web app diagram, ' + form.env.value.replace('_', ' and ') + (form.cicd.checked ? ', with CI/CD' : ''); };
+form.addEventListener('change', show); show();
+document.querySelectorAll('pre').forEach(p => {
+  const w = document.createElement('div'), b = document.createElement('button'); w.className = 'pre'; b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+  p.replaceWith(w); w.append(p, b);
+  b.onclick = async () => { try { await navigator.clipboard.writeText(p.textContent); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy'; } setTimeout(() => b.textContent = 'Copy', 1600); };
+});
+</script>
+</body>
+</html>

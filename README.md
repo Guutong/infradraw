@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 
-[Quick start](#quick-start) · [How it works](#how-it-works) · [YAML reference](docs/reference.md) · [Contributing](CONTRIBUTING.md)
+[Documentation](https://guutong.github.io/infradraw/) · [Quick start](#quick-start) · [How it works](#how-it-works) · [YAML reference](docs/reference.md) · [Contributing](CONTRIBUTING.md)
 
 ![A web app on Vercel behind Cloudflare, deployed from GitHub](docs/webapp.png)
 
