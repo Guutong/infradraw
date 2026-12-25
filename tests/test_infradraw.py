@@ -37,6 +37,7 @@ def test_merge_shows_both_values():
     (lambda s: s["nodes"]["user"].update(text="${typo}"), "typo"),
     (lambda s: s["nodes"].update(lost={"title": "Lost"}), "not in layout"),
     (lambda s: s["nodes"]["user"].update(colour="red"), "colour"),
+    (lambda s: s["layout"].update(gap="1px"), "whole number"),
 ])
 def test_mistakes_are_reported(change, message):
     s = spec.load(APP)

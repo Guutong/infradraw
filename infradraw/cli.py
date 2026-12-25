@@ -22,7 +22,8 @@ def chrome(*args):
     if not exe:
         raise sp.SpecError("Chrome not found; set INFRADRAW_CHROME to its path")
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as prof:
-        r = subprocess.run([exe, "--headless", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={prof}", *args],
+        r = subprocess.run([exe, "--headless", "--disable-gpu", "--hide-scrollbars",
+                            "--disable-background-networking", "--no-first-run", f"--user-data-dir={prof}", *args],
                            capture_output=True, text=True, timeout=120)
     if r.returncode:
         raise sp.SpecError(f"Chrome failed: {r.stderr[-400:]}")

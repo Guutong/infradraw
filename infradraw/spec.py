@@ -100,6 +100,9 @@ def resolve(spec, env_name, view_vars):
         kind = [k for k in ("row", "col", "grid") if k in item]
         if len(kind) != 1:
             raise SpecError(f"layout: need exactly one of row/col/grid in {item}")
+        for k in ("gap", "cols"):
+            if k in item and not isinstance(item[k], int):
+                raise SpecError(f"layout: {k} must be a whole number, not '{item[k]}'")
         kids = [k for k in map(walk, item[kind[0]]) if k]
         if not kids:
             return None

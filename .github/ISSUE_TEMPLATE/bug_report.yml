@@ -1,0 +1,23 @@
+name: Bug report
+description: Something does not work or a diagram looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened, and what did you expect?
+      description: A screenshot helps when the picture looks wrong.
+    validations: {required: true}
+  - type: textarea
+    attributes:
+      label: Smallest YAML that shows it
+      description: Replace real names and addresses with invented ones.
+      render: yaml
+    validations: {required: true}
+  - type: textarea
+    attributes:
+      label: Output of the command
+      render: text
+  - type: input
+    attributes:
+      label: Operating system and browser version
+    validations: {required: true}

@@ -1,0 +1,11 @@
+name: Feature request
+description: Suggest an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: What are you trying to draw or do?
+    validations: {required: true}
+  - type: textarea
+    attributes:
+      label: What would help?

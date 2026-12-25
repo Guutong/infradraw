@@ -6,7 +6,13 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
+keywords = ["architecture", "diagram", "infrastructure", "yaml", "claude-code"]
 dependencies = ["pyyaml>=6", "diagrams>=0.24"]
+
+[project.urls]
+Repository = "https://github.com/Guutong/infradraw"
+Issues = "https://github.com/Guutong/infradraw/issues"
+Changelog = "https://github.com/Guutong/infradraw/blob/main/CHANGELOG.md"
 
 [project.scripts]
 infradraw = "infradraw.cli:main"
